@@ -1,0 +1,238 @@
+/**
+ * @file Hero.module.css
+ * @description Hero 首屏组件样式（含完整响应式适配）
+ */
+
+/* Hero 区域容器 */
+.hero {
+  padding: 140px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰：径向渐变光晕 */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(255, 140, 66, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* 顶部徽章标签 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-primary-bg, #FFF4EC);
+  color: var(--color-primary-dark, #E6752E);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+.badge span { font-size: 16px; }
+
+/* 主标题 */
+.title {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+  color: var(--color-text, #2D2A26);
+}
+
+/* 渐变高亮关键词 */
+.highlight {
+  background: linear-gradient(135deg, var(--color-primary, #FF8C42), #FF6B6B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 副标题 */
+.subtitle {
+  font-size: 20px;
+  color: var(--color-text-secondary, #6B6560);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* 按钮容器 */
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 主按钮 */
+.btnPrimary {
+  background: var(--color-primary, #FF8C42);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+.btnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(255, 140, 66, 0.15);
+}
+
+/* 次按钮 */
+.btnSecondary {
+  background: white;
+  color: var(--color-text, #2D2A26);
+  padding: 14px 32px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.06));
+  transition: all 0.3s;
+}
+.btnSecondary:hover {
+  border-color: var(--color-primary-light, #FFB380);
+  background: var(--color-primary-bg, #FFF4EC);
+}
+
+/* 手机模拟器容器 */
+.visual {
+  margin-top: 60px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 手机外框 */
+.phoneMockup {
+  width: 300px;
+  height: 600px;
+  background: white;
+  border-radius: 36px;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 12px 48px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  position: relative;
+}
+
+/* 手机顶部刘海 */
+.phoneNotch {
+  width: 120px;
+  height: 28px;
+  background: var(--color-bg, #FFFBF7);
+  border-radius: 0 0 16px 16px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* 手机屏幕内容区 - 截图轮播 */
+.phoneScreen {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 28px);
+  overflow: hidden;
+}
+
+/* 单张截图 */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+
+/* 当前显示的截图 */
+.slideActive {
+  opacity: 1;
+}
+
+/* 轮播指示器 */
+.indicators {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+/* 单个指示器圆点 */
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary-light, #FFB380);
+  opacity: 0.3;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+}
+
+/* 当前激活的指示器 */
+.indicatorActive {
+  opacity: 1;
+  width: 24px;
+  border-radius: 4px;
+  background: var(--color-primary, #FF8C42);
+}
+
+/* ===== 平板竖屏 (768px-1024px) ===== */
+@media (max-width: 1024px) {
+  .hero { padding: 120px 24px 60px; }
+  .title { font-size: 48px; letter-spacing: -1.2px; }
+  .subtitle { font-size: 18px; max-width: 480px; }
+}
+
+/* ===== 手机横屏 / 小平板 (480px-768px) ===== */
+@media (max-width: 768px) {
+  .hero { padding: 100px 20px 48px; }
+  .title { font-size: 36px; letter-spacing: -0.8px; }
+  .subtitle { font-size: 16px; margin-bottom: 32px; }
+  .buttons { gap: 12px; }
+  .btnPrimary, .btnSecondary { padding: 12px 24px; font-size: 15px; }
+  .visual { margin-top: 40px; }
+  .phoneMockup { width: 260px; height: 520px; border-radius: 28px; }
+}
+
+/* ===== 手机竖屏 (<480px) ===== */
+@media (max-width: 480px) {
+  .hero { padding: 80px 16px 36px; }
+  .badge { font-size: 12px; padding: 5px 12px; margin-bottom: 16px; }
+  .title { font-size: 28px; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 16px; }
+  .subtitle { font-size: 14px; margin-bottom: 24px; }
+  .buttons { flex-direction: column; align-items: center; gap: 10px; }
+  .btnPrimary, .btnSecondary { width: 100%; max-width: 280px; justify-content: center; padding: 14px 24px; }
+  .visual { margin-top: 32px; }
+  .phoneMockup { width: 240px; height: 480px; border-radius: 24px; }
+  .phoneNotch { width: 100px; height: 24px; }
+  .indicators { margin-top: 16px; }
+}

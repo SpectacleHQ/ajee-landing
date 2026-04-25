@@ -1,0 +1,36 @@
+/**
+ * @file Section.module.css
+ * @description 通用区块容器组件样式（含完整响应式适配）
+ */
+
+.section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+.header { text-align: center; margin-bottom: 48px; }
+.tag {
+  display: inline-block; padding: 6px 16px;
+  background-color: rgba(245,132,31,0.1);
+  color: var(--color-primary, #f5841f);
+  font-size: 0.875rem; font-weight: 600;
+  border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.5px;
+}
+.title { font-size: 2.5rem; font-weight: 700; color: var(--color-text, #2d2d2d); margin: 0 0 16px 0; line-height: 1.3; }
+.subtitle { font-size: 1.125rem; color: var(--color-text-secondary, #666666); margin: 0 auto; max-width: 600px; line-height: 1.6; }
+.warm { background-color: var(--color-bg-warm, #fdf6ef); }
+
+@media (max-width: 1024px) {
+  .section { padding: 64px 20px; }
+  .title { font-size: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 48px 16px; }
+  .header { margin-bottom: 32px; }
+  .title { font-size: 1.75rem; }
+  .subtitle { font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .section { padding: 36px 12px; }
+  .tag { font-size: 0.75rem; padding: 4px 12px; }
+  .title { font-size: 1.5rem; }
+  .subtitle { font-size: 0.9rem; }
+}

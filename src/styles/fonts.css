@@ -1,0 +1,42 @@
+/**
+ * @file fonts.css
+ * @description 本地字体声明 - Noto Sans SC
+ *
+ * 从 Google Fonts 下载的 Noto Sans SC 字体，本地化加载避免大陆网络问题。
+ */
+
+/* Light 字重 (300) */
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/NotoSansSC-Light.otf') format('opentype');
+}
+
+/* Regular 字重 (400) */
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/NotoSansSC-Regular.otf') format('opentype');
+}
+
+/* Medium 字重 (500) */
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/NotoSansSC-Medium.otf') format('opentype');
+}
+
+/* Bold 字重 (700) */
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/NotoSansSC-Bold.otf') format('opentype');
+}

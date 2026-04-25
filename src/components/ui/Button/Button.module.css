@@ -1,0 +1,91 @@
+/**
+ * @file Button.module.css
+ * @description 通用按钮组件样式，包含变体、尺寸和禁用状态。
+ * @author Ajee Landing Team
+ */
+
+/* ==================== 基础样式 ==================== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ==================== 变体样式 ==================== */
+
+/** 主要按钮：暖橙背景 + 白字，hover 上浮 + 阴影 */
+.primary {
+  background-color: var(--color-primary, #f5841f);
+  color: #ffffff;
+  border-color: var(--color-primary, #f5841f);
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 132, 31, 0.4);
+}
+
+/** 次要按钮：白色背景 + 深色字 + 边框，hover 变暖色背景 */
+.secondary {
+  background-color: #ffffff;
+  color: var(--color-text, #2d2d2d);
+  border-color: var(--color-border, #d0d0d0);
+}
+
+.secondary:hover {
+  background-color: var(--color-primary, #f5841f);
+  color: #ffffff;
+  border-color: var(--color-primary, #f5841f);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 132, 31, 0.3);
+}
+
+/** 幽灵按钮：透明背景，hover 下划线 */
+.ghost {
+  background-color: transparent;
+  color: var(--color-text, #2d2d2d);
+  border-color: transparent;
+}
+
+.ghost:hover {
+  text-decoration: underline;
+  background-color: rgba(245, 132, 31, 0.06);
+}
+
+/* ==================== 尺寸变体 ==================== */
+
+/** 小号按钮 */
+.sm {
+  padding: 8px 20px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/** 中号按钮（默认） */
+.md {
+  padding: 12px 28px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/** 大号按钮 */
+.lg {
+  padding: 16px 36px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* ==================== 禁用状态 ==================== */
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

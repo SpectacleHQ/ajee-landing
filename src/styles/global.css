@@ -1,0 +1,132 @@
+/**
+ * @file global.css
+ * @description 诶小记(Ajee) AI记账APP落地页 - 全局样式
+ * @description 包含 CSS 变量引入、全局重置、基础排版、滚动动画和响应式断点
+ */
+
+/* 引入本地字体声明 */
+@import './fonts.css';
+
+/* 引入设计系统变量 */
+@import './variables.css';
+
+/* ============================================
+ * 全局重置样式
+ * ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+ * Body 基础样式
+ * ============================================ */
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  min-height: 100vh;
+}
+
+/* ============================================
+ * 基础排版
+ * ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ============================================
+ * 滚动淡入动画
+ * ============================================ */
+
+/**
+ * .fade-in - 滚动淡入动画的基础状态
+ * @description 元素初始状态为透明并向下偏移，等待进入视口后触发
+ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/**
+ * .fade-in.visible - 滚动淡入动画的激活状态
+ * @description 当 IntersectionObserver 检测到元素进入视口时添加此类，
+ *              元素将淡入并回到原始位置
+ */
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+ * 通用工具类
+ * ============================================ */
+
+/** 容器 - 限制最大宽度并居中 */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--padding-x);
+}
+
+/** 文字截断 */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================
+ * 响应式断点参考
+ * ============================================ */
+/*
+ * 手机竖屏:  max-width: 639px
+ * 手机横屏:  min-width: 640px
+ * 平板竖屏:  min-width: 768px
+ * 平板横屏:  min-width: 1024px
+ * 桌面标准:  min-width: 1280px
+ * 大屏桌面:  min-width: 1536px
+ *
+ * 推荐使用移动优先策略：
+ *   默认样式 → @media (min-width: 768px) → @media (min-width: 1024px)
+ */

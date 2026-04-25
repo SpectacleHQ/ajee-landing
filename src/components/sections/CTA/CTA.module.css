@@ -1,0 +1,39 @@
+/**
+ * @file CTA.module.css
+ * @description 行动号召组件样式（含完整响应式适配）
+ */
+
+.ctaSection { padding: 80px 24px; text-align: center; background: linear-gradient(180deg, var(--color-bg, #FFFBF7) 0%, var(--color-primary-bg, #FFF4EC) 100%); }
+.ctaContent { max-width: 600px; margin: 0 auto; }
+.title { font-size: 40px; font-weight: 700; letter-spacing: -1px; margin-bottom: 16px; color: var(--color-text, #2D2A26); }
+.subtitle { font-size: 18px; color: var(--color-text-secondary, #6B6560); margin-bottom: 32px; line-height: 1.6; }
+.buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+.btnPrimary {
+  background: var(--color-primary, #FF8C42); color: white;
+  padding: 14px 32px; border-radius: 24px; font-size: 16px; font-weight: 600;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s;
+}
+.btnPrimary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(255,140,66,0.15); }
+
+.btnDark {
+  background: #333; color: white;
+  padding: 14px 32px; border-radius: 24px; font-size: 16px; font-weight: 600;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s;
+}
+.btnDark:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,0,0,0.15); }
+
+@media (max-width: 768px) {
+  .ctaSection { padding: 60px 20px; }
+  .title { font-size: 32px; }
+  .subtitle { font-size: 16px; margin-bottom: 24px; }
+  .buttons { gap: 12px; }
+}
+
+@media (max-width: 480px) {
+  .ctaSection { padding: 48px 16px; }
+  .title { font-size: 26px; letter-spacing: -0.5px; }
+  .subtitle { font-size: 14px; }
+  .buttons { flex-direction: column; align-items: center; }
+  .btnPrimary, .btnDark { width: 100%; max-width: 280px; justify-content: center; }
+}
